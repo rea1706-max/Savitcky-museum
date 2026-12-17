@@ -44,9 +44,6 @@ fi
 git reset --hard --quiet origin/main
 echo "deploying $(git log -1 --format='%h %s')"
 
-# Keep the public host isolated from the other sites on this server and its TLS certificate valid.
-bash "$APP_DIR/scripts/configure-https.sh"
-
 # Dependencies only when the lock file changed.
 lock_hash="$(sha1sum package-lock.json | cut -d' ' -f1)"
 if [[ "$(cat node_modules/.lock-hash 2>/dev/null)" != "$lock_hash" ]]; then
