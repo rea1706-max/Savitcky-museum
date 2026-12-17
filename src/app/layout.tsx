@@ -40,7 +40,7 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   metadataBase: new URL(
-    process.env.NEXT_PUBLIC_SITE_URL || 'https://savitsky.87-192-248-137.sslip.io'
+    process.env.NEXT_PUBLIC_SITE_URL || 'https://savitsky.82-115-51-36.sslip.io'
   ),
   title: 'Savitsky Museum — Avant-Garde & Karakalpak Heritage',
   description:

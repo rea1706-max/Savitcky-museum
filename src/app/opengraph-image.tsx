@@ -84,7 +84,7 @@ export default function OpenGraphImage() {
           <span
             style={{ color: '#C4B59F', fontSize: 17, letterSpacing: 4, textTransform: 'uppercase' }}
           >
-            savitsky.87-192-248-137.sslip.io
+            savitsky.82-115-51-36.sslip.io
           </span>
         </div>
       </div>

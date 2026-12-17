@@ -29,14 +29,13 @@ chmod +x "$APP_DIR/scripts/deploy-native.sh"
 sudo cp "$APP_DIR/deploy/native/savitsky-museum.service" /etc/systemd/system/
 sudo cp "$APP_DIR/deploy/native/savitsky-deploy.service" /etc/systemd/system/
 sudo cp "$APP_DIR/deploy/native/savitsky-deploy.timer" /etc/systemd/system/
-sudo cp "$APP_DIR/deploy/native/nginx-savitsky.conf" /etc/nginx/sites-available/savitsky
-sudo ln -sf /etc/nginx/sites-available/savitsky /etc/nginx/sites-enabled/savitsky
-sudo nginx -t
 sudo systemctl daemon-reload
 sudo systemctl enable savitsky-museum.service >/dev/null
 
+# Issue a trusted certificate and install the dedicated HTTPS virtual host.
+bash "$APP_DIR/scripts/configure-https.sh"
+
 # First release, then hand over to the timer.
 "$APP_DIR/scripts/deploy-native.sh"
-sudo systemctl reload nginx
 sudo systemctl enable --now savitsky-deploy.timer
-echo "Savitsky Museum is live at http://savitsky.82-115-51-36.sslip.io"
+echo "Savitsky Museum is live at https://savitsky.82-115-51-36.sslip.io"

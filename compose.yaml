@@ -10,7 +10,7 @@ services:
       - '127.0.0.1:3020:3000'
     environment:
       NODE_ENV: production
-      NEXT_PUBLIC_SITE_URL: https://savitsky.87-192-248-137.sslip.io
+      NEXT_PUBLIC_SITE_URL: https://savitsky.82-115-51-36.sslip.io
     healthcheck:
       test: ['CMD', 'wget', '-q', '-O', '/dev/null', 'http://127.0.0.1:3000/']
       interval: 30s

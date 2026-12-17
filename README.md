@@ -168,11 +168,15 @@ npm run build
 ```
 
 The production site runs on the owner's server (Ubuntu, 1 CPU / 1 GB) at
-`http://savitsky.82-115-51-36.sslip.io`, as a standalone Next.js process (systemd service
+`https://savitsky.82-115-51-36.sslip.io`, as a standalone Next.js process (systemd service
 `savitsky-museum`, port 3020) behind Nginx, without Docker. Other sites on that server keep their
 own Nginx hosts. A systemd timer (`savitsky-deploy.timer`) checks `main` every minute; a new commit
 is built beside the running site and swapped in, and if it does not answer the previous release is
 restored. A release takes a few minutes on this machine. Manual release on the server:
+
+The dedicated Nginx host redirects HTTP to HTTPS. `scripts/configure-https.sh` obtains a trusted
+Let's Encrypt certificate through an isolated ACME webroot, installs the Museum virtual host and
+enables automatic renewal without changing the server's other sites.
 
 ```bash
 ~/savitsky-museum/scripts/deploy-native.sh
@@ -185,10 +189,11 @@ with more memory. The server pulls over public HTTPS: if the repository becomes 
 read-only deploy key on the server first. GitHub Actions type-checks and production-builds every
 push and pull request.
 
-Сайт работает на сервере владельца (`http://savitsky.82-115-51-36.sslip.io`) как отдельный
+Сайт работает на сервере владельца (`https://savitsky.82-115-51-36.sslip.io`) как отдельный
 процесс Next.js за Nginx, без Docker; другие сайты сервера не затрагиваются. Таймер раз в минуту
 проверяет `main`, собирает новую версию рядом с работающей и подменяет её; если новая версия не
-отвечает, возвращается предыдущая. Первичная настройка — `scripts/server-setup-native.sh`.
+отвечает, возвращается предыдущая. HTTP перенаправляется на HTTPS, а отдельный сертификат
+Let's Encrypt обновляется автоматически. Первичная настройка — `scripts/server-setup-native.sh`.
 
 ## 📚 Learn More
 

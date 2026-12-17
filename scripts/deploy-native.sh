@@ -26,7 +26,7 @@ APP_DIR="${APP_DIR:-$HOME/savitsky-museum}"
 RUN_DIR="${RUN_DIR:-$HOME/savitsky-app}"
 SERVICE="${SERVICE:-savitsky-museum}"
 PORT="${PORT:-3020}"
-SITE_URL="${SITE_URL:-http://savitsky.82-115-51-36.sslip.io}"
+SITE_URL="${SITE_URL:-https://savitsky.82-115-51-36.sslip.io}"
 CHECK_ONLY="${1:-}"
 
 # One deploy at a time: the timer fires every minute but a build takes several.
@@ -43,6 +43,9 @@ fi
 # The server checkout only ever mirrors main.
 git reset --hard --quiet origin/main
 echo "deploying $(git log -1 --format='%h %s')"
+
+# Keep the public host isolated from the other sites on this server and its TLS certificate valid.
+bash "$APP_DIR/scripts/configure-https.sh"
 
 # Dependencies only when the lock file changed.
 lock_hash="$(sha1sum package-lock.json | cut -d' ' -f1)"
